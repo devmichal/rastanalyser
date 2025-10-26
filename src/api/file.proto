@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package hello;
+
+service FilesManager {
+    rpc SendFile (FileRequest) returns (FileResponse);
+    rpc ReadFiles (ReadFilesRequest) returns (ReadResponseFiles);
+}
+
+message FileRequest {
+  string name = 1;
+}
+
+message FileResponse {
+    bool status = 1;
+    string uuid = 2;
+}
+
+message ReadFilesRequest {
+    string uuid = 1;
+}
+
+message ReadResponseFiles {
+  repeated string name = 1;
+}
